@@ -1,0 +1,8 @@
+# Domínios que nunca devem ser bloqueados (um por linha).
+# Coisas que as listas de anúncio às vezes quebram:
+s.youtube.com
+clients4.google.com
+clients2.google.com
+www.msftconnecttest.com
+www.msftncsi.com
+dns.msftncsi.com

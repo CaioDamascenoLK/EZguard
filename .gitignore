@@ -1,0 +1,4 @@
+target/
+app/src-tauri/target/
+app/src-tauri/gen/
+/out/

@@ -1,0 +1,7 @@
+[package]
+name = "ezguard-service"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+ezguard-core = { path = "../core" }

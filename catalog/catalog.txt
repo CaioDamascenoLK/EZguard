@@ -1,0 +1,15 @@
+# Catálogo de listas do EZguard.
+# Todo EZguard lê este arquivo uma vez por dia e segue o que estiver aqui.
+# Formato:
+#   list|id|nome|url|on/off|categoria   (categoria: ameacas ou anuncios)
+#   extra|url                           bloqueios extras mantidos pelo EZguard
+#   allow|url                           exceções: domínios que nunca devem ser bloqueados
+
+list|urlhaus|URLhaus (sites que espalham malware)|https://urlhaus.abuse.ch/downloads/hostfile/|on|ameacas
+list|hagezi-tif-mini|HaGeZi TIF Mini (golpes, phishing e malware)|https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/tif.mini.txt|on|ameacas
+list|stevenblack|StevenBlack (anúncios + malware)|https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts|on|anuncios
+list|hagezi-pro|HaGeZi Pro (anúncios + rastreadores)|https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.txt|on|anuncios
+list|hagezi-tif|HaGeZi TIF completa (ameaças, mais pesada)|https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/tif.txt|off|ameacas
+
+extra|https://raw.githubusercontent.com/CaioDamascenoLK/EZguard/main/catalog/extra.txt
+allow|https://raw.githubusercontent.com/CaioDamascenoLK/EZguard/main/catalog/allow.txt
