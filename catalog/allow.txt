@@ -6,3 +6,12 @@ clients2.google.com
 www.msftconnecttest.com
 www.msftncsi.com
 dns.msftncsi.com
+# Atualizações do próprio EZguard (nunca podem ser bloqueadas)
+bazaar.abuse.ch
+urlhaus.abuse.ch
+database.clamav.net
+github.com
+objects.githubusercontent.com
+release-assets.githubusercontent.com
+raw.githubusercontent.com
+cdn.jsdelivr.net

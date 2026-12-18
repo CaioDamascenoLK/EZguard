@@ -89,6 +89,8 @@ pub enum Event {
     NewStartup { entry: StartupEntry, verdict: Option<ScanResult> },
     ScanProgress { scanned: u64, found: u64, current: String },
     ScanDone { scanned: u64, found: u64, seconds: u64, cancelled: bool },
+    /// Site perigoso bloqueado (avisado no máximo uma vez a cada 10 min por domínio).
+    SiteBlocked { domain: String },
     StatsChanged,
     Updated { signatures: usize, domains: usize },
 }

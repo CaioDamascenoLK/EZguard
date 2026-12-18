@@ -95,6 +95,7 @@ impl Scanner {
             return ScanResult::Malicious { name: name.to_string() };
         }
 
+        #[allow(unused_mut)]
         let mut reasons = heuristics::check(path, signed);
 
         #[cfg(feature = "yara")]
