@@ -204,3 +204,60 @@ mod tests {
         assert_eq!(got, vec!["a.com", "b.com", "c.com", "d.com", "g.com"]);
     }
 }
+
+/// Veredito do filtro web completo (separa ameaça de anúncio pros contadores).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum WebVerdict {
+    Allow,
+    Threat,
+    Ad,
+}
+
+/// Filtro web: listas de ameaças, listas de anúncios, bloqueios e liberações do usuário.
+/// Liberado sempre vence; bloqueio do usuário conta como ameaça.
+#[derive(Debug, Default, Clone)]
+pub struct WebFilter {
+    pub threats: DomainSet,
+    pub ads: DomainSet,
+    pub user_block: DomainSet,
+    pub allow: DomainSet,
+}
+
+impl WebFilter {
+    pub fn decide(&self, domain: &str) -> WebVerdict {
+        if self.allow.contains(domain) {
+            WebVerdict::Allow
+        } else if self.threats.contains(domain) || self.user_block.contains(domain) {
+            WebVerdict::Threat
+        } else if self.ads.contains(domain) {
+            WebVerdict::Ad
+        } else {
+            WebVerdict::Allow
+        }
+    }
+
+    pub fn total(&self) -> usize {
+        self.threats.len() + self.ads.len() + self.user_block.len()
+    }
+}
+
+#[cfg(test)]
+mod web_tests {
+    use super::*;
+
+    #[test]
+    fn web_filter_separates_threat_and_ad_and_allow_wins() {
+        let mut f = WebFilter::default();
+        f.threats.insert("phish.com");
+        f.ads.insert("doubleclick.net");
+        f.ads.insert("phish.com");
+        f.user_block.insert("chato.com");
+        f.allow.insert("ok.doubleclick.net");
+        assert_eq!(f.decide("login.phish.com"), WebVerdict::Threat);
+        assert_eq!(f.decide("ad.doubleclick.net"), WebVerdict::Ad);
+        assert_eq!(f.decide("ok.doubleclick.net"), WebVerdict::Allow);
+        assert_eq!(f.decide("chato.com"), WebVerdict::Threat);
+        assert_eq!(f.decide("google.com"), WebVerdict::Allow);
+    }
+}
