@@ -1,0 +1,57 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "EZguard",
+  "mainBinaryName": "EZguard",
+  "version": "0.1.0",
+  "identifier": "com.caiodamasceno.ezguard",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "EZguard",
+        "width": 1180,
+        "height": 760,
+        "minWidth": 940,
+        "minHeight": 620,
+        "center": true,
+        "decorations": false,
+        "transparent": true,
+        "visible": false,
+        "dragDropEnabled": true,
+        "windowEffects": {
+          "effects": ["mica", "acrylic"]
+        }
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "Caio Damasceno",
+    "shortDescription": "Antivírus EZguard",
+    "longDescription": "EZguard: vigia processos e inicialização, bloqueia sites perigosos e anúncios.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.png",
+      "icons/icon.ico"
+    ],
+    "externalBin": ["binaries/ezguard-service"],
+    "windows": {
+      "nsis": {
+        "installMode": "perMachine",
+        "installerHooks": "windows/hooks.nsh",
+        "languages": ["PortugueseBR"],
+        "installerIcon": "icons/icon.ico"
+      }
+    }
+  }
+}

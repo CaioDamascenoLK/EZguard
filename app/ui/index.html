@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EZguard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- fundo aurora -->
+  <div class="aurora" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+    <div class="grain"></div>
+  </div>
+
+  <!-- barra de título -->
+  <header class="titlebar" data-tauri-drag-region>
+    <div class="brand" data-tauri-drag-region>
+      <img src="assets/logo.png" alt="" />
+      <span data-tauri-drag-region>EZ<b>guard</b></span>
+    </div>
+    <div class="winbtns">
+      <button id="wMin" title="Minimizar"><svg viewBox="0 0 12 12"><path d="M2 6h8"/></svg></button>
+      <button id="wMax" title="Maximizar"><svg viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" rx="1.5"/></svg></button>
+      <button id="wClose" class="close" title="Fechar (continua protegendo na bandeja)"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6"/></svg></button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <!-- menu lateral -->
+    <nav class="sidebar">
+      <button class="nav active" data-page="home"><svg viewBox="0 0 24 24"><path d="M12 3l8 3.5v5.2c0 4.6-3.3 8.4-8 9.3-4.7-.9-8-4.7-8-9.3V6.5z"/></svg><span>Início</span></button>
+      <button class="nav" data-page="scan"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Scan</span></button>
+      <button class="nav" data-page="startup"><svg viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg><span>Inicialização</span><i class="badge" id="badgeStartup" hidden></i></button>
+      <button class="nav" data-page="web"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.3 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.3-3.8-8.5S9.4 5.9 12 3.5z"/></svg><span>Proteção web</span></button>
+      <button class="nav" data-page="quarantine"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2.5"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/></svg><span>Quarentena</span><i class="badge" id="badgeQuar" hidden></i></button>
+      <button class="nav" data-page="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M4.2 7.5l2 1.2M17.8 15.3l2 1.2M4.2 16.5l2-1.2M17.8 8.7l2-1.2"/></svg><span>Ajustes</span></button>
+
+      <div class="sidefoot">
+        <div class="conn" id="conn"><i></i><span>Conectando…</span></div>
+        <div class="ver" id="ver">EZguard</div>
+      </div>
+    </nav>
+
+    <main>
+      <!-- ============ INÍCIO ============ -->
+      <section class="page active" id="page-home">
+        <div class="hero glass">
+          <div class="shieldwrap" id="shieldwrap">
+            <svg class="ring r1" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/></svg>
+            <svg class="ring r2" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80"/></svg>
+            <div class="pulse"></div>
+            <svg class="shield" viewBox="0 0 120 120">
+              <defs>
+                <linearGradient id="gS" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="var(--g1)"/><stop offset=".55" stop-color="var(--g2)"/><stop offset="1" stop-color="var(--g3)"/>
+                </linearGradient>
+              </defs>
+              <path class="sOuter" d="M60 8l40 15v26c0 25-17 45-40 52C37 94 20 74 20 49V23z"/>
+              <path class="sInner" d="M60 17l31 11.5v20.8c0 20-13 36-31 42.2-18-6.2-31-22.2-31-42.2V28.5z"/>
+              <path class="sMark" id="sMark" d="M45 55l10 10 21-22"/>
+            </svg>
+          </div>
+          <div class="herotext">
+            <p class="eyebrow" id="heroEyebrow">Proteção em tempo real</p>
+            <h1 id="heroTitle">Você está protegido</h1>
+            <p class="sub" id="heroSub">O EZguard está vigiando processos, inicialização e sites.</p>
+            <div class="chips">
+              <button class="chip" id="chipProc"><i></i>Processos</button>
+              <button class="chip" id="chipStart"><i></i>Inicialização</button>
+              <button class="chip" id="chipWeb"><i></i>Web e anúncios</button>
+            </div>
+            <div class="heroactions">
+              <button class="btn primary" id="btnQuick"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Scan rápido</button>
+              <button class="btn ghost" id="btnUpdate"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg><span>Atualizar</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat glass" style="--c: var(--red)"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 3.5v5.2c0 4.6-3.3 8.4-8 9.3-4.7-.9-8-4.7-8-9.3V6.5z"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/></svg></div><b data-count id="stThreats">0</b><span>ameaças bloqueadas hoje</span></div>
+          <div class="stat glass" style="--c: var(--amber)"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg></div><b data-count id="stSites">0</b><span>sites perigosos barrados</span></div>
+          <div class="stat glass" style="--c: var(--cyan)"><div class="icon"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 9h17M8 13.5h4"/></svg></div><b data-count id="stAds">0</b><span>anúncios e rastreadores</span></div>
+          <div class="stat glass" style="--c: var(--green)"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/></svg></div><b data-count id="stQueries">0</b><span>consultas de sites hoje</span></div>
+        </div>
+
+        <div class="grid2">
+          <div class="card glass">
+            <h3>Motor de detecção</h3>
+            <ul class="kv">
+              <li><span>Assinaturas de vírus</span><b id="kvSigs">–</b></li>
+              <li><span>Regras YARA</span><b id="kvYara">–</b></li>
+              <li><span>Domínios bloqueados</span><b id="kvDomains">–</b></li>
+              <li><span>Última atualização</span><b id="kvUpdate">–</b></li>
+              <li><span>Ameaças desde sempre</span><b id="kvTotal">–</b></li>
+            </ul>
+          </div>
+          <div class="card glass">
+            <h3>Atividade recente</h3>
+            <ul class="feed" id="feed"><li class="empty">Nada por aqui ainda. Tudo tranquilo 🌿</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SCAN ============ -->
+      <section class="page" id="page-scan">
+        <div class="pagehead"><h2>Scan</h2><p>Arraste uma pasta ou arquivo, ou escolha onde procurar.</p></div>
+        <div class="drop glass" id="drop">
+          <div class="scanidle" id="scanIdle">
+            <div class="dropicon"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div>
+            <h3>Solte aqui pra escanear</h3>
+            <p>Hash contra milhões de assinaturas + regras YARA + heurísticas</p>
+            <div class="row">
+              <button class="btn primary" id="btnScanQuick">Scan rápido</button>
+              <button class="btn ghost" id="btnPickFolder">Escolher pasta</button>
+              <button class="btn ghost" id="btnPickFile">Escolher arquivo</button>
+            </div>
+          </div>
+          <div class="scanrun" id="scanRun" hidden>
+            <div class="radar"><i></i><b id="scanCount">0</b><span>arquivos</span></div>
+            <p class="cur mono" id="scanCur">…</p>
+            <p class="found" id="scanFound">Nenhuma ameaça até agora</p>
+            <button class="btn ghost" id="btnCancel">Cancelar</button>
+          </div>
+        </div>
+        <div class="card glass" id="scanResultsCard" hidden>
+          <h3 id="scanResultsTitle">Resultado</h3>
+          <ul class="rows" id="scanResults"></ul>
+        </div>
+      </section>
+
+      <!-- ============ INICIALIZAÇÃO ============ -->
+      <section class="page" id="page-startup">
+        <div class="pagehead"><h2>Inicialização</h2><p>Tudo que abre junto com o Windows. Desligar é igual ao do Gerenciador de Tarefas.</p></div>
+        <div class="toolbar">
+          <div class="seg" id="startupSeg">
+            <button class="on" data-k="all">Todos</button>
+            <button data-k="run_key">Registro</button>
+            <button data-k="startup_folder">Pasta</button>
+            <button data-k="task">Tarefas</button>
+            <button data-k="service">Serviços</button>
+          </div>
+          <input class="search" id="startupSearch" placeholder="Procurar…" />
+          <button class="btn ghost small" id="btnStartupRefresh">Recarregar</button>
+        </div>
+        <ul class="rows big" id="startupList"><li class="empty">Carregando…</li></ul>
+      </section>
+
+      <!-- ============ WEB ============ -->
+      <section class="page" id="page-web">
+        <div class="pagehead"><h2>Proteção web</h2><p>Bloqueia sites de golpe, malware, anúncios e rastreadores no PC inteiro, em todos os programas.</p></div>
+        <div class="card glass flexrow">
+          <div>
+            <h3>Filtro de sites</h3>
+            <p class="muted" id="webState">–</p>
+          </div>
+          <label class="switch big"><input type="checkbox" id="tgWeb" /><span></span></label>
+        </div>
+        <div class="lists" id="lists"></div>
+        <div class="grid2">
+          <div class="card glass">
+            <h3>Seus sites</h3>
+            <div class="addrow">
+              <input id="domInput" placeholder="exemplo.com" />
+              <button class="btn small danger" id="btnBlock">Bloquear</button>
+              <button class="btn small ghost" id="btnAllow">Liberar</button>
+            </div>
+            <div class="chipset" id="userDomains"></div>
+            <p class="note">Se algum navegador estiver com <b>"DNS seguro"</b> ligado, ele passa por fora do filtro. No Chrome/Edge: Configurações → Privacidade → Usar DNS seguro → desligar.</p>
+          </div>
+          <div class="card glass">
+            <h3>Ao vivo <i class="live"></i></h3>
+            <ul class="dnslog" id="dnsLog"><li class="empty">Esperando…</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ QUARENTENA ============ -->
+      <section class="page" id="page-quarantine">
+        <div class="pagehead"><h2>Quarentena</h2><p>Arquivos trancados. Eles não conseguem rodar aqui dentro.</p></div>
+        <ul class="rows big" id="quarList"><li class="empty">Vazia 🎉</li></ul>
+      </section>
+
+      <!-- ============ AJUSTES ============ -->
+      <section class="page" id="page-settings">
+        <div class="pagehead"><h2>Ajustes</h2><p>Do seu jeito.</p></div>
+        <div class="card glass settings">
+          <div class="set"><div><b>Modo jogo</b><p>Sem avisos na tela e animações pausadas. Ameaças confirmadas continuam sendo bloqueadas.</p></div><label class="switch"><input type="checkbox" id="tgGame" /><span></span></label></div>
+          <div class="set"><div><b>Vigia de processos</b><p>Checa todo programa que abre.</p></div><label class="switch"><input type="checkbox" id="tgProc" /><span></span></label></div>
+          <div class="set"><div><b>Proteção web</b><p>Filtro de sites perigosos e anúncios.</p></div><label class="switch"><input type="checkbox" id="tgWeb2" /><span></span></label></div>
+          <div class="set"><div><b>Animações</b><p>Fundo animado e efeitos.</p></div><label class="switch"><input type="checkbox" id="tgAnim" checked /><span></span></label></div>
+          <div class="set"><div><b>Assinaturas</b><p id="setSigs">–</p></div><button class="btn ghost small" id="btnUpdate2">Atualizar agora</button></div>
+        </div>
+        <div class="card glass about">
+          <img src="assets/logo.png" alt="" />
+          <div>
+            <b>EZguard</b> <span id="aboutVer"></span>
+            <p>Família EZ · feito pelo Caio. Bases: MalwareBazaar, ClamAV, YARA Forge, URLhaus, HaGeZi e StevenBlack.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- decisão (suspeito / inicialização) -->
+  <div class="modal" id="modal" hidden>
+    <div class="mbox glass">
+      <div class="micon" id="mIcon">⚠️</div>
+      <h3 id="mTitle">Arquivo suspeito</h3>
+      <p class="mono mpath" id="mPath"></p>
+      <ul class="reasons" id="mReasons"></ul>
+      <div class="row" id="mBtns"></div>
+      <p class="mcount" id="mCount"></p>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -90,14 +90,17 @@ pub fn watch(engine: Arc<Engine>) {
 fn check_new(engine: &Engine, list: &[StartupEntry]) {
     let first_run = engine.state.lock().unwrap().known_startup.is_empty();
     let game = engine.game_mode();
+    let install = util::install_dir().to_string_lossy().to_ascii_lowercase();
     for e in list {
         if engine.state.lock().unwrap().known_startup.contains(&e.id) {
             continue;
         }
+        // o próprio EZguard iniciando com o Windows não é novidade
+        let ours = util::expand_env(&e.command).to_ascii_lowercase().contains(&install);
         if !first_run && game {
             continue; // avisa quando sair do modo jogo
         }
-        if !first_run {
+        if !first_run && !ours {
             let target = util::exe_from_command(&util::expand_env(&e.command));
             let verdict = target.filter(|p| p.is_file()).map(|p| engine.scanner().scan_file(&p, None));
             crate::elog!("novo item na inicialização: {} -> {}", e.name, e.command);
